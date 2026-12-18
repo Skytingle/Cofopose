@@ -99,7 +99,23 @@ If you use this code, please cite:
 
 ## Acknowledgements
 
-This work builds on DETR and conditional DETR, and draws on Pose Recognition with Cascade Transformers (PRTR). Thanks to the authors of those works.
+Cofopose adapts code from several open-source projects, and we thank their
+authors for making their work available.
+
+| Project | Adapted here |
+|---|---|
+| [HRNet-Human-Pose-Estimation](https://github.com/HRNet/HRNet-Human-Pose-Estimation) | training, evaluation and dataset pipeline, configuration system, HRNet backbone |
+| [DETR](https://github.com/facebookresearch/detr) | transformer encoder-decoder, Hungarian matcher, set-based criterion |
+| [Deformable DETR](https://github.com/fundamentalvision/Deformable-DETR) | multi-scale deformable attention and its CUDA and CPU kernels |
+| [Deformable-Convolution-V2-PyTorch](https://github.com/chengdazhi/Deformable-Convolution-V2-PyTorch) | parts of the deformable attention kernels |
+| [Deformable-ConvNets](https://github.com/msracver/Deformable-ConvNets) | parts of the deformable attention kernels |
+| [PRTR](https://github.com/mlpc-ucsd/PRTR) | the two-stage cascade structure this implementation follows |
+
+The method additionally builds on conditional DETR for its conditional
+cross-attention.
+
+Copyright notices are retained in the headers of the individual source files.
+See [NOTICE](./NOTICE) for the licence terms that apply to each.
 
 
 

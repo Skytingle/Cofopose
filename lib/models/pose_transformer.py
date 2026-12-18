@@ -1,0 +1,69 @@
+from __future__ import absolute_import
+from __future__ import division
+from __future__ import print_function
+from .conditional_transformer import build_transformer
+from .backbone import build_backbone
+from .conditional_transformer import MLP
+
+import logging
+
+import torch
+import torch.nn as nn
+import torch.nn.functional as F
+
+logger = logging.getLogger(__name__)
+
+
+class ConditionalPoseTransformer(nn.Module):
+
+    def __init__(self, cfg, backbone, conditional_transformer, **kwargs):
+        super(ConditionalPoseTransformer, self).__init__()
+        extra = cfg.MODEL.EXTRA
+        self.num_queries = extra.NUM_QUERIES
+        self.num_classes = cfg.MODEL.NUM_JOINTS
+        self.transformer = conditional_transformer
+        self.backbone = backbone
+        hidden_dim = conditional_transformer.d_model
+        self.class_embed = nn.Linear(hidden_dim, self.num_classes + 1)
+        self.kpt_embed = MLP(hidden_dim, hidden_dim, 2, 3)
+        self.query_embed = nn.Embedding(self.num_queries, hidden_dim)
+        self.input_proj = nn.Conv2d(self.backbone.num_channels[0], hidden_dim, 1)
+
+        self.aux_loss = extra.AUX_LOSS
+
+    def forward(self, x):
+        src, pos = self.backbone(x)
+        hs = self.transformer(self.input_proj(src[-1]), None,
+                              self.query_embed.weight, pos[-1])[0]
+
+        outputs_class = self.class_embed(hs)
+        outputs_coord = self.kpt_embed(hs).sigmoid()
+
+        out = {'pred_logits': outputs_class[-1],
+               'pred_coords': outputs_coord[-1]}
+        if self.aux_loss:
+            out['aux_outputs'] = self._set_aux_loss(
+                outputs_class, outputs_coord)
+        return out
+
+    @torch.jit.unused
+    def _set_aux_loss(self, outputs_class, outputs_coord):
+        # this is a workaround to make torchscript happy, as torchscript
+        # doesn't support dictionary with non-homogeneous values, such
+        # as a dict having both a Tensor and a list.
+        return [{'pred_logits': a, 'pred_coords': b}
+                for a, b in zip(outputs_class[:-1], outputs_coord[:-1])]
+
+
+def get_pose_net(cfg, is_train, **kwargs):
+    extra = cfg.MODEL.EXTRA
+
+    transformer = build_transformer(hidden_dim=extra.HIDDEN_DIM, dropout=extra.DROPOUT, nheads=extra.NHEADS,
+                                    dim_feedforward=extra.DIM_FEEDFORWARD,
+                                    enc_layers=extra.ENC_LAYERS, dec_layers=extra.DEC_LAYERS, pre_norm=extra.PRE_NORM)
+                                    # enc_layers = extra.ENC_LAYERS, dec_layers = extra.DEC_LAYERS, pre_norm = extra.PRE_NORM)
+    pretrained = is_train and cfg.MODEL.INIT_WEIGHTS
+    backbone = build_backbone(cfg, pretrained)
+    model = ConditionalPoseTransformer(cfg, backbone, transformer, **kwargs)
+
+    return model

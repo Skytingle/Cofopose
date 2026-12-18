@@ -1,0 +1,64 @@
+Cofopose: Conditional 2D Pose Estimation with Transformers
+Copyright (c) 2022 Evans Aidoo
+
+Licensed under the Apache License, Version 2.0 (the "License"); you may not
+use these files except in compliance with the License. You may obtain a copy
+of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS, WITHOUT
+WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the
+License for the specific language governing permissions and limitations under
+the License.
+
+If you use this code, please cite:
+
+    Aidoo, E. et al. "Cofopose: Conditional 2D Pose Estimation with
+    Transformers." Sensors, 2022.
+
+---------------------------------------------------------------------------
+THIRD-PARTY CODE
+---------------------------------------------------------------------------
+
+This work incorporates and adapts code from the projects below. The relevant
+copyright notices are retained in the headers of the individual source files.
+
+HRNet-Human-Pose-Estimation
+    Copyright (c) Microsoft Corporation
+    https://github.com/HRNet/HRNet-Human-Pose-Estimation
+    Licensed under the MIT License.
+    Adapted in: the training, evaluation and dataset pipeline, the
+    configuration system, and the utility modules under lib/ and tools/
+    (23 files carry the corresponding header).
+
+Deformable DETR
+    Copyright (c) 2020 SenseTime. All Rights Reserved.
+    https://github.com/fundamentalvision/Deformable-DETR
+    Licensed under the Apache License, Version 2.0.
+    Adapted in: the multi-scale deformable attention operator and its CUDA
+    and CPU kernels under lib/models/ops/ (7 files).
+
+DETR
+    Copyright (c) Facebook, Inc. and its affiliates. All Rights Reserved.
+    https://github.com/facebookresearch/detr
+    Licensed under the Apache License, Version 2.0.
+    Adapted in: the transformer encoder-decoder, the Hungarian matcher and
+    the set-based criterion (4 files).
+
+Deformable-Convolution-V2-PyTorch
+    https://github.com/chengdazhi/Deformable-Convolution-V2-PyTorch
+    Adapted in: parts of the deformable attention kernels (6 files).
+
+Deformable-ConvNets (DCN)
+    Copyright (c) 2018 Microsoft
+    https://github.com/msracver/Deformable-ConvNets
+    Licensed under the MIT License.
+    Adapted in: parts of the deformable attention kernels (1 file).
+
+PRTR: Pose Recognition with Cascade Transformers
+    https://github.com/mlpc-ucsd/PRTR
+    This implementation follows the two-stage structure introduced by PRTR.
+    Consult that repository for its own licence terms before redistributing
+    any portion derived from it.

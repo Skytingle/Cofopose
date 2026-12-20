@@ -32,7 +32,7 @@ DATASET:
 MODEL:
   NAME: 'pose_transformer'
   #NAME: 'conditional_pose_transformer'
-  PRETRAINED: 'models/pytorch/pose_mpii/hrnetv2_w32_imagenet_pretrained.pth'
+  PRETRAINED: 'models/pytorch/imagenet/hrnetv2_w32_imagenet_pretrained.pth'
 #  PRETRAINED: 'models/pytorch/pose_mpii/pose_transformer_hrnet_w32_384x384.pth'
   IMAGE_SIZE:
   - 256

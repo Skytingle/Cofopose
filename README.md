@@ -64,18 +64,15 @@ python tools/test.py --cfg experiments/mpii/hrnet/w32_256x256_adamw_lr1e-4.yaml 
 ```
 ## Pretrained models
 
-Trained checkpoints are attached to the
-[latest release](https://github.com/Skytingle/Cofopose-Main/releases/latest)
-rather than committed to the repository, since each is between 150 and 250 MB.
+### Trained checkpoints
 
-Download them and place them under `models/pytorch/`:
+The ten checkpoints trained for this paper are attached to the
+[latest release](https://github.com/Skytingle/Cofopose-Main/releases/latest),
+since each is between 150 and 250 MB. Download them into `models/pytorch/`:
 
 ```
 models
 `-- pytorch
-    |-- imagenet
-    |   |-- hrnetv2_w32_imagenet_pretrained.pth
-    |   `-- resnet101.weights
     |-- pose_coco
     |   |-- deform_pose_transformer_res101_384x288.pth
     |   |-- deform_pose_transformer_res50_384x288.pth
@@ -90,8 +87,21 @@ models
         `-- pose_transformer_w32_256x256.pth
 ```
 
-The two files under `imagenet/` are ImageNet-pretrained backbones from their
-original authors rather than models trained here; see [NOTICE](./NOTICE).
+MPII checkpoints are provided for the HRNet-W32 256x256 configuration only.
+
+### Backbone weights
+
+Backbone weights belong to their original authors and are not redistributed
+here.
+
+- **HRNet-W32**, required by the `w32_*` configurations. Download
+  `hrnetv2_w32_imagenet_pretrained.pth` from
+  [HRNet-Image-Classification](https://github.com/HRNet/HRNet-Image-Classification)
+  and place it at `models/pytorch/imagenet/`, which is where the five
+  `w32_*` configs expect it.
+- **ResNet-50 and ResNet-101** need no download. `lib/models/backbone.py`
+  obtains them through `torchvision.models`, which fetches and caches them
+  on first use.
 
 Evaluating a released checkpoint, for example:
 

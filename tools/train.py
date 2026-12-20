@@ -9,10 +9,6 @@ from __future__ import absolute_import
 from __future__ import division
 from __future__ import print_function
 
-# import os
-
-# import module_in_parent_dir
-
 import argparse
 import os
 import pprint
@@ -27,34 +23,8 @@ import torch.utils.data.distributed
 import torchvision.transforms as transforms
 from tensorboardX import SummaryWriter
 
-# from .. import package
-#
-# import sys
-# sys.path.append("..")
-# import package
-
-# import sys
-# sys.path.insert(0, '/absolute/../lib')
-
-# import sys
-# sys.path.insert(0, '/absolute/../lib')
-# import _init_paths
-# from two_stage.lib.config import cfg
-# from two_stage.lib.config import update_config
-# from two_stage.lib.core.loss import JointsMSELoss
-# from two_stage.lib.core.function import train
-# from two_stage.lib.core.function import validate
-# from two_stage.lib.models.matcher import build_matcher
-# from two_stage.lib.core.loss import SetCriterion
-# from two_stage.lib.utils.utils import get_optimizer, save_checkpoint, create_logger, get_model_summary, model_key_helper
-#
-# import dataset
-# import models
-# import sys
-# sys.path.append('')
 import _init_paths
 from lib.config import cfg
-# from lib.config import cfg
 from lib.config import update_config
 from lib.core.loss import JointsMSELoss
 from lib.core.function import train

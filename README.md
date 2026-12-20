@@ -66,7 +66,7 @@ python tools/test.py --cfg experiments/mpii/hrnet/w32_256x256_adamw_lr1e-4.yaml 
 
 ### Trained checkpoints
 
-The ten checkpoints trained for this paper are attached to the
+The nine checkpoints trained for this paper are attached to the
 [latest release](https://github.com/Skytingle/Cofopose-Main/releases/latest),
 since each is between 150 and 250 MB. Download them into `models/pytorch/`:
 
@@ -83,8 +83,7 @@ models
     |   |-- pose_transformer_res50_384x288.pth
     |   `-- pose_transformer_res50_512x384.pth
     `-- pose_mpii
-        |-- pose_transformer_hrnet_w32_256x256.pth
-        `-- pose_transformer_w32_256x256.pth
+        `-- pose_transformer_hrnet_w32_256x256.pth
 ```
 
 MPII checkpoints are provided for the HRNet-W32 256x256 configuration only.

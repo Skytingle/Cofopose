@@ -53,15 +53,52 @@ All scripts are in the `tools/` directory, and experiment configuration files ar
 
 Training:
 
-​```
+```
 python tools/train.py --cfg experiments/mpii/hrnet/w32_256x256_adamw_lr1e-4.yaml
-​```
+```
 
 Evaluation:
 
-​```
+```
 python tools/test.py --cfg experiments/mpii/hrnet/w32_256x256_adamw_lr1e-4.yaml TEST.MODEL_FILE path/to/checkpoint.pth
-​```
+```
+## Pretrained models
+
+Trained checkpoints are attached to the
+[latest release](https://github.com/Skytingle/Cofopose-Main/releases/latest)
+rather than committed to the repository, since each is between 150 and 250 MB.
+
+Download them and place them under `models/pytorch/`:
+
+```
+models
+`-- pytorch
+    |-- imagenet
+    |   |-- hrnetv2_w32_imagenet_pretrained.pth
+    |   `-- resnet101.weights
+    |-- pose_coco
+    |   |-- deform_pose_transformer_res101_384x288.pth
+    |   |-- deform_pose_transformer_res50_384x288.pth
+    |   |-- pose_transformer_hrnet_w32_384x288.pth
+    |   |-- pose_transformer_hrnet_w32_512x384.pth
+    |   |-- pose_transformer_res101_384x288.pth
+    |   |-- pose_transformer_res101_512x384.pth
+    |   |-- pose_transformer_res50_384x288.pth
+    |   `-- pose_transformer_res50_512x384.pth
+    `-- pose_mpii
+        |-- pose_transformer_hrnet_w32_256x256.pth
+        `-- pose_transformer_w32_256x256.pth
+```
+
+The two files under `imagenet/` are ImageNet-pretrained backbones from their
+original authors rather than models trained here; see [NOTICE](./NOTICE).
+
+Evaluating a released checkpoint, for example:
+
+```
+python tools/test.py     --cfg experiments/coco/transformer/w32_384x288_adamw_lr1e-4.yaml     TEST.MODEL_FILE models/pytorch/pose_coco/pose_transformer_hrnet_w32_384x288.pth
+```
+
 ## Repository structure
 
 - `tools/` — training, testing, and tracing scripts (`train.py`, `test.py`, `trace.py`)

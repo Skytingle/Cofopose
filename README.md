@@ -66,27 +66,36 @@ python tools/test.py --cfg experiments/mpii/hrnet/w32_256x256_adamw_lr1e-4.yaml 
 
 ### Trained checkpoints
 
-The nine checkpoints trained for this paper are attached to the
+The six COCO checkpoints behind the Cofopose results in Table 3 of the paper
+(COCO val) are attached to the
 [latest release](https://github.com/Skytingle/Cofopose-Main/releases/latest),
-since each is between 150 and 250 MB. Download them into `models/pytorch/`:
+since each is between 150 and 250 MB. Download them into
+`models/pytorch/pose_coco/`:
+
+| Checkpoint | Config (`experiments/coco/transformer/`) | Backbone | Input | COCO val AP |
+|---|---|---|---|---|
+| `pose_transformer_res50_384x288.pth` | `res50_384x288_adamw_lr1e-4.yaml` | ResNet-50 | 384x288 | 69.3 |
+| `pose_transformer_res50_512x384.pth` | `res50_512x384_adamw_lr1e-4.yaml` | ResNet-50 | 512x384 | 71.9 |
+| `pose_transformer_res101_384x288.pth` | `res101_384x288_adamw_lr1e-4.yaml` | ResNet-101 | 384x288 | see Table 3 |
+| `pose_transformer_res101_512x384.pth` | `res101_512x384_adamw_lr1e-4.yaml` | ResNet-101 | 512x384 | 73.1 |
+| `pose_transformer_hrnet_w32_384x288.pth` | `w32_384x288_adamw_lr1e-4.yaml` | HRNet-W32 | 384x288 | 74.1 |
+| `pose_transformer_hrnet_w32_512x384.pth` | `w32_512x384_adamw_lr1e-4.yaml` | HRNet-W32 | 512x384 | 74.2 |
 
 ```
 models
 `-- pytorch
-    |-- pose_coco
-    |   |-- deform_pose_transformer_res101_384x288.pth
-    |   |-- deform_pose_transformer_res50_384x288.pth
-    |   |-- pose_transformer_hrnet_w32_384x288.pth
-    |   |-- pose_transformer_hrnet_w32_512x384.pth
-    |   |-- pose_transformer_res101_384x288.pth
-    |   |-- pose_transformer_res101_512x384.pth
-    |   |-- pose_transformer_res50_384x288.pth
-    |   `-- pose_transformer_res50_512x384.pth
-    `-- pose_mpii
-        `-- pose_transformer_hrnet_w32_256x256.pth
+    `-- pose_coco
+        |-- pose_transformer_hrnet_w32_384x288.pth
+        |-- pose_transformer_hrnet_w32_512x384.pth
+        |-- pose_transformer_res101_384x288.pth
+        |-- pose_transformer_res101_512x384.pth
+        |-- pose_transformer_res50_384x288.pth
+        `-- pose_transformer_res50_512x384.pth
 ```
 
-MPII checkpoints are provided for the HRNet-W32 256x256 configuration only.
+Not released: checkpoints for the MPII results (Table 2) and for the
+`experiments/coco/deformable_transformer/` configurations, which are not
+reported in the paper. Those configurations can still be trained from scratch.
 
 ### Backbone weights
 

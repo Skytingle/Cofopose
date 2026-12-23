@@ -66,29 +66,23 @@ python tools/test.py --cfg experiments/mpii/hrnet/w32_256x256_adamw_lr1e-4.yaml 
 
 ### Trained checkpoints
 
-Nine Cofopose checkpoints trained on MPII are attached to the
+Four Cofopose checkpoints trained on MPII are attached to the
 [latest release](https://github.com/Skytingle/Cofopose/releases/latest),
-since each is between 170 and 320 MB. Download them into
+since each is between 250 and 320 MB. Download them into
 `models/pytorch/pose_mpii/`:
 
-| Checkpoint | Config (`experiments/mpii/transformer/`) | Backbone | Input | Epochs | PCKh@0.5 (Mean) |
-|---|---|---|---|---|---|
-| `cofopose_mpii_res50_256x256_50ep.pth` | `res50_256x256_adamw_lr1e-4.yaml` | ResNet-50 | 256x256 | 50 | 80.8 |
-| `cofopose_mpii_res50_384x384_50ep.pth` | `res50_384x384_adamw_lr1e-4.yaml` | ResNet-50 | 384x384 | 50 | 86.3 |
-| `cofopose_mpii_res50_512x512_50ep.pth` | `res50_512x512_adamw_lr1e-4.yaml` | ResNet-50 | 512x512 | 50 | 87.6 |
-| `cofopose_mpii_res101_256x256_50ep.pth` | `res101_256x256_adamw_lr1e-4.yaml` | ResNet-101 | 256x256 | 50 | 83.9 |
-| `cofopose_mpii_res101_384x384_50ep.pth` | `res101_384x384_adamw_lr1e-4.yaml` | ResNet-101 | 384x384 | 50 | 87.6 |
-| `cofopose_mpii_res101_512x512_50ep.pth` | `res101_512x512_adamw_lr1e-4.yaml` | ResNet-101 | 512x512 | 50 | 88.6 |
-| `cofopose_mpii_res101_512x512_75ep.pth` | `res101_512x512_adamw_lr1e-4.yaml` | ResNet-101 | 512x512 | 75 | 89.3 |
-| `cofopose_mpii_res152_256x256_50ep.pth` | `res152_256x256_adamw_lr1e-4.yaml` | ResNet-152 | 256x256 | 50 | 84.8 |
-| `cofopose_mpii_res152_384x384_50ep.pth` | `res152_384x384_adamw_lr1e-4.yaml` | ResNet-152 | 384x384 | 50 | 87.0 |
+| Checkpoint | Config (`experiments/mpii/transformer/`) | Backbone | Input | Epochs | PCKh@0.5 (Mean), training log | In paper (Table 2) |
+|---|---|---|---|---|---|---|
+| `cofopose_mpii_res101_256x256_50ep.pth` | `res101_256x256_adamw_lr1e-4.yaml` | ResNet-101 | 256x256 | 50 | 83.9 | 84.6 |
+| `cofopose_mpii_res101_512x512_50ep.pth` | `res101_512x512_adamw_lr1e-4.yaml` | ResNet-101 | 512x512 | 50 | 88.6 | 89.6 |
+| `cofopose_mpii_res101_512x512_75ep.pth` | `res101_512x512_adamw_lr1e-4.yaml` | ResNet-101 | 512x512 | 75 | 89.3 | 90.1 |
+| `cofopose_mpii_res152_256x256_50ep.pth` | `res152_256x256_adamw_lr1e-4.yaml` | ResNet-152 | 256x256 | 50 | 84.8 | 85.6 |
 
-Scores are the best validation results recorded in the training logs of these
-runs. They are 0.7 to 1.0 points below the corresponding ResNet-101 and
-ResNet-152 entries in Table 2 of the paper. The higher-resolution ResNet-152
-checkpoint here was trained at 384x384.
+Training log scores are the best validation results recorded during these runs.
+They are 0.7 to 1.0 points below the scores in the paper for the same backbone,
+input size and number of epochs.
 
-Not released: the COCO checkpoints and the HRNet-W32 MPII checkpoint.
+Checkpoints for the other results in the paper are not released.
 
 ### Backbone weights
 

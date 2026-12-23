@@ -68,7 +68,7 @@ python tools/test.py --cfg experiments/mpii/hrnet/w32_256x256_adamw_lr1e-4.yaml 
 
 The six COCO checkpoints behind the Cofopose results in Table 3 of the paper
 (COCO val) are attached to the
-[latest release](https://github.com/Skytingle/Cofopose-Main/releases/latest),
+[latest release](https://github.com/Skytingle/Cofopose/releases/latest),
 since each is between 150 and 250 MB. Download them into
 `models/pytorch/pose_coco/`:
 
